@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Realtime</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="rt-app" class="start unloaded">
+  <aside class="panel">
+    <div class="hero"><h1>Type it. Watch it appear.</h1><p>Describe a picture, edit your own, or restyle your webcam live.</p>
+      <button type="button" class="primary load" id="load">Load model</button>
+      <p class="status" id="model" role="status">Starts the GPU. This can take a few minutes the first time.</p></div>
+    <div class="made" id="made" role="group" aria-label="Your images"></div>
+    <section class="composer" aria-label="Prompt">
+      <div class="seg" id="modes" role="group" aria-label="Start from"><button type="button" data-mode="text" aria-pressed="true">Text</button><button type="button" data-mode="image" aria-pressed="false">Images</button><button type="button" data-mode="cam" aria-pressed="false" disabled title="Ready once the model has loaded">Webcam</button></div>
+      <div class="suggest" id="suggest" role="group" aria-label="Suggestions"></div>
+      <div class="box">
+        <div id="rt-refs" hidden><div class="slots" id="slots"></div><p class="hint">Up to 3 images. The first is the one to edit.</p></div>
+        <input type="file" id="rt-file" accept="image/*" multiple hidden>
+        <h2><label for="rt-prompt" id="plabel">Describe the image</label></h2>
+        <textarea id="rt-prompt" spellcheck="false" maxlength="12000"></textarea>
+        <button type="button" class="send" id="rt-start" aria-label="Create image" disabled>↑</button>
+        <div class="manual" id="manual" hidden>
+          <div class="opts"><label class="switch" title="A new seed each time you generate."><input type="checkbox" id="rt-seedrand" role="switch"><span>Random seed</span></label></div>
+          <button type="button" class="primary" id="rt-render">Generate at 1024 px</button></div>
+      </div>
+      <p id="rt-sync" role="status"></p>
+    </section>
+  </aside>
+  <section class="view" aria-label="Preview">
+    <div class="bar"><div class="seg" id="rt-ratios" role="group" aria-label="Shape"><button type="button" data-r="Auto" aria-pressed="true">Auto</button><button type="button" data-r="1:1" aria-pressed="false">1:1</button><button type="button" data-r="3:4" aria-pressed="false">3:4</button><button type="button" data-r="16:9" aria-pressed="false">16:9</button></div>
+      <span class="seedv">Seed <span id="rt-seed-v">0</span></span><button type="button" class="btn" id="rt-seed">New variation</button>
+      <label class="switch"><span>Live</span><input type="checkbox" id="rt-livebox" role="switch" checked></label></div>
+    <main class="stagecell"><div class="fit"><figure class="rt-stage on" id="rt-stage">
+      <video id="rt-video" autoplay muted playsinline hidden></video>
+      <img id="rt-img" alt="Result" hidden>
+      <div class="empty" id="rt-empty"></div>
+      <span class="tag" id="rt-meter" hidden></span>
+      <div class="pip" id="rt-pip" hidden><video id="pipv" autoplay muted playsinline></video></div>
+      <div class="prog" id="rt-prog" hidden><span id="rt-prog-txt"></span><i id="rt-prog-bar"></i></div>
+    </figure></div></main>
+  </section>
+</div>
+</body></html>
